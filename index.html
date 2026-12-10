@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Lab · Michael Celary</title>
+<meta name="description" content="Replay six synthetic trading failures, from double-counted fills to ambiguous timeouts. Inspect the event log and compare two ledgers.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><i aria-hidden="true"></i>Execution Lab</a>
+  <nav><a href="https://github.com/oinkfarm/execution-lab">Source code</a><a href="https://michael-celary.lemonycustard6.chatgpt.site/">Portfolio</a></nav>
+</header>
+<main>
+  <div class="heading">
+    <h1 id="title">One fill, two records</h1>
+    <label>Scenario <select id="scenario"></select></label>
+  </div>
+  <p id="intro"></p>
+  <section class="metrics" aria-label="Position comparison" aria-live="polite">
+    <div>Exchange<strong id="venue">0</strong><span>units</span></div>
+    <div>Naive ledger<strong id="naive">0</strong><span>units</span></div>
+    <div>Reconciled<strong id="reconciled">0</strong><span>units</span></div>
+  </section>
+  <h2>Event log</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Event</th><th>Naive</th><th>Reconciled</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="lesson" role="status"></p>
+  <div class="actions">
+    <button id="play">Replay</button><button id="step">Step</button><button id="reset">Reset</button>
+  </div>
+  <noscript>Enable JavaScript to run the interactive replay.</noscript>
+</main>
+<footer>Synthetic events · Runs locally in your browser · <a href="https://github.com/oinkfarm/execution-lab#model">Model assumptions</a></footer>
+</body>
+</html>
